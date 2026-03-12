@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neide Rabonato - Terapeuta TRG</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --dark-green: #2d4a2d;
+    --medium-green: #3d5c3a;
+    --light-green: #4a6b47;
+    --gold: #c4882a;
+    --gold-light: #d4a855;
+    --dark-brown: #5c3a1e;
+    --text-dark: #2c2c2c;
+    --text-cream: #f0ebe0;
+    --card-cream: #ede8dc;
+    --rust: #8b3a2a;
+    --rust-dark: #6d2d1f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(245,240,232,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(196,136,42,0.15);
+    padding: 14px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo-icon {
+    width: 48px; height: 48px; border: 1.5px solid var(--gold);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-logo-text h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600;
+    color: var(--dark-green); letter-spacing: 0.5px;
+  }
+  .nav-logo-text span {
+    font-size: 10px; font-weight: 400; color: var(--gold); letter-spacing: 2px; text-transform: uppercase;
+  }
+ 
+/* ── NAVBAR BUTTON (MODERNO - APENAS AGENDAR) ── */
+  .nav-buttons { 
+    display: flex; 
+    align-items: center; 
+  }
+  
+  .btn-agendar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 35px; /* Botão mais largo e chamativo */
+    border-radius: 50px; /* Borda 100% arredondada (pílula) */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; 
+    font-weight: 700; 
+    letter-spacing: 1.5px; 
+    text-transform: uppercase;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    
+    /* Degradê cobre/dourado fiel à foto de referência */
+    background: linear-gradient(135deg, #b87c34 0%, #c7893a 50%, #d59640 100%);
+    color: white; 
+    border: none;
+    
+    /* Efeito de volume 3D (sombra externa) e luz (sombra interna branca) */
+    box-shadow: 0 4px 15px rgba(184, 124, 52, 0.4), 
+                inset 0 2px 2px rgba(255, 255, 255, 0.4);
+                
+    transition: all 0.3s ease;
+  }
+
+  .btn-agendar:hover { 
+    transform: translateY(-2px); /* Movimento sutil para cima */
+    box-shadow: 0 6px 20px rgba(184, 124, 52, 0.5),
+                inset 0 2px 2px rgba(255, 255, 255, 0.5);
+    filter: brightness(1.05); /* Leve clareada */
+  }
+
+  /* Raio de luz diagonal (Efeito Tecnológico) */
+  .btn-agendar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      120deg, 
+      rgba(255,255,255,0) 30%, 
+      rgba(255,255,255,0.4) 50%, 
+      rgba(255,255,255,0) 70%
+    );
+    transform: skewX(-20deg);
+    transition: all 0.6s ease;
+  }
+
+  .btn-agendar:hover::after {
+    left: 150%; /* O raio atravessa o botão */
+  }
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 100px 80px 60px; position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 55%;
+    background: linear-gradient(135deg, rgba(196,136,42,0.08) 0%, rgba(196,136,42,0.2) 100%);
+    clip-path: ellipse(80% 90% at 70% 50%);
+  }
+  .hero-text { z-index: 2; }
+  .hero-text h1 {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 52px);
+    font-weight: 500; line-height: 1.2; color: var(--dark-green);
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-text p { font-size: 13px; line-height: 1.9; color: #4a4a4a; margin-bottom: 16px; max-width: 480px; }
+  .btn-cta {
+    margin-top: 20px; padding: 18px 40px; background: linear-gradient(135deg, var(--dark-brown), var(--gold));
+    color: white; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    border-radius: 4px; display: inline-block; transition: 0.2s; box-shadow: 0 4px 20px rgba(196,136,42,0.35);
+    text-decoration: none;
+  }
+  .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(196,136,42,0.45); }
+  .hero-image { z-index: 2; display: flex; justify-content: center; align-items: center; position: relative; }
+  .hero-circle {
+    width: 520px; height: 520px; border-radius: 50%;
+    border: 2px solid rgba(196,136,42,0.2);
+    display: flex; align-items: flex-end; justify-content: center; overflow: hidden; position: relative;
+  }
+  .hero-circle img { width: 100%; height: auto; object-fit: cover; }
+
+  /* ── MARQUEE ── */
+  .marquee-section { background: var(--dark-green); padding: 16px 0; overflow: hidden; }
+  .marquee-track { display: flex; gap: 60px; animation: marquee 20s linear infinite; white-space: nowrap; }
+  .marquee-track span { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--cream); letter-spacing: 4px; text-transform: uppercase; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── ABOUT ── */
+  #about { background: var(--dark-green); padding: 80px; }
+  .about-card {
+    background: rgba(255,255,255,0.07); border-radius: 16px; padding: 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative;
+  }
+  .about-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 500; color: var(--cream); line-height: 1.1; margin-bottom: 28px; text-transform: uppercase; }
+  .about-text p { font-size: 12.5px; line-height: 1.9; color: rgba(240,235,224,0.8); margin-bottom: 16px; }
+  .about-text p em { font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--cream); }
+  .about-image-frame { border-radius: 12px; overflow: hidden; height: 480px; }
+  .about-image-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── MISSION ── */
+  #mission { background: var(--dark-green); padding: 0 80px 80px; }
+  .mission-card { background: rgba(255,255,255,0.06); border-radius: 16px; padding: 60px; }
+  .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+  .mission-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 500; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .mission-header p { font-size: 12.5px; line-height: 1.9; color: rgba(240,235,224,0.8); margin-bottom: 14px; }
+  .mission-item { background: var(--card-cream); border-radius: 10px; padding: 24px 28px; display: flex; gap: 16px; align-items: flex-start; }
+  .mission-check { width: 28px; height: 28px; min-width: 28px; border: 1.5px solid var(--gold); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 14px; }
+  .mission-item-text h4 { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dark-green); margin-bottom: 8px; }
+  .mission-item-text p { font-size: 12px; line-height: 1.75; color: #4a4a4a; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--dark-green); padding: 80px; }
+  .section-tag { display: inline-block; padding: 6px 20px; border: 1px solid rgba(196,136,42,0.5); border-radius: 20px; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--cream); margin-bottom: 20px; }
+  .services-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 48px); font-weight: 500; color: var(--gold-light); text-align: center; text-transform: uppercase; line-height: 1.2; margin-bottom: 20px; }
+  .services-subtitle { text-align: center; color: rgba(240,235,224,0.7); font-size: 13px; line-height: 1.8; max-width: 560px; margin: 0 auto 48px; }
+  .services-carousel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service-card { background: var(--card-cream); border-radius: 12px; overflow: hidden; }
+  .service-card-image { height: 200px; background: #ddd; }
+  .service-card-image img { width: 100%; height: 100%; object-fit: cover; }
+  .service-card-body { padding: 24px 28px 32px; }
+  .service-tag { font-size: 10px; color: var(--gold); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .service-card-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: var(--dark-green); text-transform: uppercase; margin-bottom: 12px; }
+  .service-card-body p { font-size: 12px; line-height: 1.8; color: #4a4a4a; }
+
+  /* ── PROCESS (Fundo Marrom) ── */
+  #process { background: linear-gradient(135deg, #6b2d1e 0%, #8b3a2a 50%, #5c3a1e 100%); padding: 80px; }
+  .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .process-card { background: rgba(245,240,232,0.12); border-radius: 14px; padding: 50px; }
+  .etapas-tag { display: inline-block; background: rgba(196,136,42,0.3); padding: 5px 16px; border-radius: 20px; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 20px; }
+  .process-card h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 500; color: var(--cream); text-transform: uppercase; line-height: 1.2; margin-bottom: 20px; }
+  .process-card p { font-size: 12px; line-height: 1.9; color: rgba(240,235,224,0.75); }
+  .step { background: rgba(245,240,232,0.1); border-radius: 10px; padding: 20px 24px; display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px;}
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--gold-light); line-height: 1; }
+  .step-content h4 { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cream); margin-bottom: 6px; }
+  .step-content p { font-size: 12px; line-height: 1.7; color: rgba(240,235,224,0.75); }
+
+  /* ── SYMPTOMS (Fundo Marrom) ── */
+  #symptoms { background: linear-gradient(135deg, #6b2d1e 0%, #8b3a2a 50%, #5c3a1e 100%); padding: 0 80px 80px; }
+  .symptoms-card { background: rgba(245,240,232,0.1); border-radius: 14px; padding: 50px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .symptoms-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 500; color: var(--cream); text-transform: uppercase; line-height: 1.2; margin-bottom: 28px; }
+  .symptoms-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .symptoms-list li { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(240,235,224,0.85); line-height: 1.5; }
+  .symptoms-list li::before { content: '✓'; color: var(--gold); font-size: 14px; min-width: 18px; }
+  .symptoms-image { border-radius: 10px; overflow: hidden; height: 360px; position: relative; }
+  .symptoms-image img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── BENEFITS (Fundo Verde) ── */
+  #benefits { background: var(--dark-green); padding: 80px; }
+  .benefits-card { background: rgba(255,255,255,0.06); border-radius: 16px; padding: 60px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+  .benefits-image { border-radius: 10px; overflow: hidden; height: 500px; }
+  .benefits-image img { width: 100%; height: 100%; object-fit: cover; }
+  .benefits-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 500; color: var(--cream); text-transform: uppercase; line-height: 1.2; margin-bottom: 28px; }
+  .benefits-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .benefits-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 12px; line-height: 1.7; color: rgba(240,235,224,0.8); }
+  .benefits-list li::before { content: '✓'; color: var(--gold); font-size: 13px; min-width: 18px; margin-top: 1px; }
+  .benefits-list li strong { color: var(--cream); }
+
+  /* ── FAQ (Fundo Creme) ── */
+  #faq { background: var(--cream); padding: 80px; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+  .faq-left h2 { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 500; color: var(--dark-green); text-transform: uppercase; line-height: 1.1; margin-bottom: 40px; }
+  .contact-card { background: var(--dark-green); border-radius: 10px; padding: 18px 24px; display: flex; align-items: center; gap: 16px; margin-bottom: 12px; cursor: pointer; text-decoration: none;}
+  .contact-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .contact-card-text h4 { font-size: 11px; font-weight: 700; color: var(--cream); letter-spacing: 1px; }
+  .contact-card-text p { font-size: 11px; color: rgba(240,235,224,0.7); }
+  .faq-item { background: transparent; border: 1px solid rgba(45,74,45,0.2); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+  .faq-question { padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text-dark); }
+  .faq-question span { font-size: 18px; color: var(--gold); transition: transform 0.3s; }
+  .faq-answer { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s; font-size: 12.5px; line-height: 1.8; color: #555; }
+  .faq-item.open .faq-answer { max-height: 200px; padding: 0 24px 18px; }
+  .faq-item.open .faq-question span { transform: rotate(45deg); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--cream); padding: 40px 80px 20px; border-top: 1px solid rgba(45,74,45,0.1); }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+  .footer-copy { font-size: 10px; color: #888; border-top: 1px solid rgba(45,74,45,0.1); padding-top: 20px; }
+  .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; font-size: 26px; color: white; cursor: pointer; box-shadow: 0 4px 20px rgba(37,211,102,0.5); text-decoration: none;}
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    #hero, .about-card, .process-grid, .symptoms-card, .benefits-card, .faq-grid { grid-template-columns: 1fr; }
+    nav { padding: 14px 20px; }
+    #hero, #about, #mission, #services, #process, #symptoms, #benefits, #faq, footer { padding-left: 20px; padding-right: 20px; }
+    .services-carousel, .mission-grid { grid-template-columns: 1fr; }
+    .hero-circle { width: 340px; height: 340px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🌿</div>
+    <div class="nav-logo-text">
+      <h2>Neide Rabonato</h2>
+      <span>Terapeuta TRG</span>
+    </div>
+  </div>
+  <div class="nav-buttons">
+    <a href="https://wa.me/SEUNUMERO" class="btn-agendar">Agendar Sessão</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-text reveal">
+    <h1>Você sente que já tentou de tudo, mas ainda carrega uma sensação constante de que tem algo errado com você?</h1>
+    <p>A vida não anda. Você se sente ansiosa, perdida, vive em alerta. Atraio relações que te ferem, sente culpa e, no fundo, acredita que o problema é você. Eu te ajudo a acessar a raiz emocional por trás desses sintomas, reprogramando os traumas através da TRG.</p>
+    <p>Pra que você comece, enfim, a construir uma autoestima saudável, e ter forças pra construir seus projetos, seus sonhos.</p>
+    <a href="https://wa.me/SEUNUMERO" class="btn-cta">Quero Desbloquear a Minha Mente</a>
+  </div>
+  <div class="hero-image reveal">
+    <div class="hero-circle">
+      <img src="img/neide-hero.png" alt="Neide Rabonato">
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span>Neide Rabonato</span><span>✦</span><span>Neide Rabonato</span><span>✦</span><span>Neide Rabonato</span><span>✦</span><span>Neide Rabonato</span><span>✦</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="about-card reveal">
+    <div class="about-text">
+      <h2>Neide<br>Rabonato</h2>
+      <p><em>"Minha história com a terapia começou com o desejo profundo de entender como nossos traumas moldam nossas escolhas e a forma como olhamos para nós mesmas."</em></p>
+      <p>Há 2 anos dedico minha vida a estudar, me desenvolver e atender pessoas que buscam ressignificar o passado e resgatar sua identidade.</p>
+      <p>Foi assim que mergulhei nas formações: me especializei na Terapia de Reprocessamento Generativo (TRG), um método focado na raiz emocional dos problemas.</p>
+      <p>Tudo isso se transformou em uma missão: conduzir pessoas no Brasil e no exterior em processos profundos de transformação e cura emocional, de forma 100% online.</p>
+    </div>
+    <div class="about-image-frame">
+      <img src="img/neide-sobre.jpg" alt="Neide Atendendo">
+    </div>
+  </div>
+</section>
+
+<section id="mission">
+  <div class="mission-card reveal">
+    <div class="mission-header">
+      <h3>Minha Missão</h3>
+      <p><em>"Minha missão é ser ponte. Entre a dor e a cura. Entre o passado que aprisiona e o futuro que inspira."</em></p>
+      <p>Acredito que uma pessoa curada transforma não somente a própria vida, mas ecoa essa cura em toda a sua história nas relações.</p>
+    </div>
+    <div class="mission-grid">
+      <div class="mission-item">
+        <div class="mission-check">✓</div>
+        <div class="mission-item-text">
+          <h4>Atendimentos Online no Brasil e Exterior</h4>
+          <p>Histórias que atravessaram fronteiras e mostraram que, em qualquer lugar do mundo, as dores são parecidas e a capacidade de transformação também.</p>
+        </div>
+      </div>
+      <div class="mission-item">
+        <div class="mission-check">✓</div>
+        <div class="mission-item-text">
+          <h4>O Impacto</h4>
+          <p>O impacto vai além de aliviar sintomas: é sobre devolver a dignidade, a sua potência e força, para que fique em paz com sua história.</p>
+        </div>
+      </div>
+      <div class="mission-item">
+        <div class="mission-check">✓</div>
+        <div class="mission-item-text">
+          <h4>Impacto na Saúde Mental</h4>
+          <p>Meu trabalho é dar voz ao que estava guardado, transformar uma história de dor em superação e devolver o direito de viver plenamente.</p>
+        </div>
+      </div>
+      <div class="mission-item">
+        <div class="mission-check">✓</div>
+        <div class="mission-item-text">
+          <h4>Método TRG</h4>
+          <p>Um caminho profundo de reprogramação emocional focado em resolver traumas desde a raiz, trazendo resultados mais rápidos e consistentes.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 50px;">
+      <a href="https://wa.me/SEUNUMERO" class="btn-cta">Quero Desbloquear a Minha Mente</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div style="text-align:center;" class="reveal">
+    <span class="section-tag">Conheça os Serviços</span>
+    <h2 class="services-title">O Próximo Passo para a Sua<br>Liberdade Emocional</h2>
+    <p class="services-subtitle">Escolha o caminho que melhor se encaixa no seu ritmo de vida. A cura tem a sua forma, e ela pode ser 100% online.</p>
+  </div>
+  <div class="services-carousel reveal">
+    <div class="service-card">
+      <div class="service-card-image">
+        <img src="img/servico1.jpg" alt="Sessão Individual">
+      </div>
+      <div class="service-card-body">
+        <div class="service-tag">Serviço</div>
+        <h3>Terapia TRG Individual</h3>
+        <p>Acolhimento profundo e exclusivo. Atendimento 100% online por videochamada, focado nas suas dores e na reprogramação da sua história.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-image">
+        <img src="img/servico2.jpg" alt="Ansiedade">
+      </div>
+      <div class="service-card-body">
+        <div class="service-tag">Foco</div>
+        <h3>Tratamento de Ansiedade</h3>
+        <p>Mapeamento e reprocessamento das causas que geram o alerta constante no seu corpo, devolvendo a sua paz e clareza mental.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-image">
+        <img src="img/servico3.jpg" alt="Traumas">
+      </div>
+      <div class="service-card-body">
+        <div class="service-tag">Foco</div>
+        <h3>Reprocessamento de Traumas</h3>
+        <p>Técnicas seguras para acessar dores do passado sem reviver o sofrimento, permitindo que você siga em frente com leveza.</p>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:40px;">
+    <a href="https://wa.me/SEUNUMERO" class="btn-cta">Quero Desbloquear a Minha Mente</a>
+  </div>
+</section>
+
+<section id="process">
+  <div class="process-grid reveal">
+    <div class="process-card">
+      <div class="etapas-tag">Etapas do Processo</div>
+      <h2>Da Crise à Confiança: Nossas 4 Etapas de Trabalho</h2>
+      <p>Conheça o método TRG que utilizamos para ir além dos sintomas, mapear as raízes e construir a base emocional que você precisa para seguir em frente.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Acolhimento e Avaliação</h4>
+          <p>Primeiro encontro para ouvir sua história e compreender seus desafios de forma segura.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>Mapeamento das Raízes Emocionais</h4>
+          <p>Organizamos o que foi trazido e investigamos os traumas que sustentam os padrões atuais.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Reprocessamento</h4>
+          <p>Sessões voltadas para a reprogramação da dor através do método TRG, de forma estruturada.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>Fortalecimento para o Futuro</h4>
+          <p>Preparamos sua mente para projetar sonhos e lidar com desafios sem os bloqueios antigos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="symptoms">
+  <div class="symptoms-card reveal">
+    <div class="symptoms-text">
+      <h2>Você se Identifica com Algum Desses Sintomas?</h2>
+      <ul class="symptoms-list">
+        <li>Crises frequentes de ansiedade e pânico</li>
+        <li>Tristeza recorrente e sintomas de depressão</li>
+        <li>Insônia e dificuldade para desligar a mente</li>
+        <li>Medo do abandono e dependência emocional</li>
+        <li>Traumas de infância que impactam o hoje</li>
+        <li>Padrões de autossabotagem e procrastinação</li>
+        <li>Baixa autoestima e inseguranças constantes</li>
+        <li>Sensação de vazio ou desamparo</li>
+        <li>Fobias, medos irracionais e TOC</li>
+        <li>Estresse, desmotivação e sobrecarga emocional</li>
+      </ul>
+    </div>
+    <div class="symptoms-image">
+      <img src="img/neide-sintomas.jpg" alt="Sintomas">
+    </div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="benefits-card reveal">
+    <div class="benefits-image">
+      <img src="img/neide-beneficios.jpg" alt="Benefícios da TRG">
+    </div>
+    <div class="benefits-text">
+      <div style="display:inline-block; padding:5px 16px; border:1px solid rgba(196,136,42,0.4); border-radius:20px; font-size:9px; color:var(--gold-light); text-transform:uppercase; margin-bottom:20px;">Benefícios da Terapia</div>
+      <h2>Não é apenas aliviar sintomas. É devolver sua força.</h2>
+      <ul class="benefits-list">
+        <li><span><strong>Autonomia emocional</strong> para confiar em si e nas próprias decisões.</span></li>
+        <li><span><strong>Menos ansiedade e angústia,</strong> mais calma e presença.</span></li>
+        <li><span><strong>Clareza mental</strong> para escolher com segurança o que é melhor pra você.</span></li>
+        <li><span><strong>Equilíbrio entre razão e emoção,</strong> sem pesar nos extremos.</span></li>
+        <li><span><strong>Autoestima fortalecida,</strong> sentindo-se suficiente e merecedora.</span></li>
+        <li><span><strong>Relacionamentos mais saudáveis,</strong> com limites e leveza.</span></li>
+        <li><span><strong>Posicionamento com segurança,</strong> sem medo de desagradar.</span></li>
+        <li><span><strong>Fim dos ciclos repetitivos,</strong> abrindo espaço para novos começos.</span></li>
+        <li><span><strong>Retomada de sonhos e projetos</strong> que estavam parados.</span></li>
+        <li><span><strong>Alívio de sintomas psicossomáticos</strong> e bem-estar integral.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="faq-grid reveal">
+    <div class="faq-left">
+      <div style="display:inline-block; border:1px solid rgba(45,74,45,0.3); padding:5px 16px; border-radius:20px; font-size:9px; color:var(--dark-green); text-transform:uppercase; margin-bottom:20px;">Perguntas Mais Frequentes</div>
+      <h2>Ainda com<br>Dúvida?</h2>
+      <a href="https://wa.me/SEUNUMERO" class="contact-card">
+        <div class="contact-icon">💬</div>
+        <div class="contact-card-text">
+          <h4>Atendimento por Whatsapp</h4>
+          <p>Clique para enviar mensagem</p>
+        </div>
+      </a>
+      <a href="mailto:seuemail@exemplo.com" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-card-text">
+          <h4>Atendimento por E-mail</h4>
+          <p>Mande um e-mail agora</p>
+        </div>
+      </a>
+    </div>
+    <div class="faq-items">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">As sessões são presenciais ou online? <span>+</span></div>
+        <div class="faq-answer">Todos os meus atendimentos são 100% online por videochamada. Isso garante que você seja atendida no conforto e segurança do seu lar, não importa em qual país ou estado você more.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">A Terapia TRG funciona online? <span>+</span></div>
+        <div class="faq-answer">Sim! A eficácia da TRG online é exatamente a mesma do presencial. O reprocessamento emocional é guiado de forma segura e estruturada durante toda a videochamada.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Qual a duração do processo? <span>+</span></div>
+        <div class="faq-answer">Cada pessoa responde em um ritmo próprio. A TRG costuma ter resultados focados e consistentes, permitindo avanços significativos no reprocessamento da sua história.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Como agendar minha primeira sessão? <span>+</span></div>
+        <div class="faq-answer">Basta clicar no botão do WhatsApp e falar diretamente comigo. Assim encontramos o melhor horário disponível na agenda.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">🌿</div>
+      <div class="nav-logo-text">
+        <h2 style="color: var(--dark-green);">Neide Rabonato</h2>
+        <span>Terapeuta TRG</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">
+    Neide Rabonato © Copyright 2026. Todos os direitos reservados.
+  </div>
+</footer>
+
+<a href="https://wa.me/SEUNUMERO" class="wa-float">💬</a>
+
+<script>
+  // Efeito de rolagem (Fade In)
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Função para abrir e fechar as perguntas (FAQ)
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
